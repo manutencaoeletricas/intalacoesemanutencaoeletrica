@@ -1,0 +1,414 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>João Gabriel - Instalação e Manutenção Elétrica</title>
+    <!-- Tailwind CSS para Estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Configuração de Cores Customizadas no Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#1e3a8a', // Azul escuro profissional
+                            light: '#3b82f6',
+                            yellow: '#f59e0b', // Amarelo alerta/energia
+                            dark: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Suaviza a rolagem da página */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Efeito de hover em botões */
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-brand-blue text-white shadow-lg transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="zap" class="text-brand-yellow w-8 h-8"></i>
+                    <span class="font-bold text-xl tracking-tight">João Gabriel <br><span class="text-sm font-normal text-gray-300">Serviços Elétricos</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="hover:text-brand-yellow transition-colors font-medium">Início</a>
+                    <a href="#servicos" class="hover:text-brand-yellow transition-colors font-medium">Serviços</a>
+                    <a href="#sobre" class="hover:text-brand-yellow transition-colors font-medium">Sobre Nós</a>
+                    <a href="#contato" class="hover:text-brand-yellow transition-colors font-medium">Contato</a>
+                    <a href="https://api.whatsapp.com/send?phone=5511940711990&text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20servi%C3%A7os%20el%C3%A9tricos." target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-full font-bold flex items-center gap-2 btn-hover">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Orçamento Rápido
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-brand-yellow focus:outline-none">
+                        <i data-lucide="menu" class="w-8 h-8" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-blue border-t border-blue-800">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 hover:text-brand-yellow mobile-link">Início</a>
+                <a href="#servicos" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 hover:text-brand-yellow mobile-link">Serviços</a>
+                <a href="#sobre" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 hover:text-brand-yellow mobile-link">Sobre Nós</a>
+                <a href="#contato" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 hover:text-brand-yellow mobile-link">Contato</a>
+                <a href="https://api.whatsapp.com/send?phone=5511940711990&text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" class="mt-4 flex w-full justify-center bg-green-500 text-white px-5 py-3 rounded-md font-bold items-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Falar no WhatsApp
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative pt-20 pb-32 lg:pt-32 lg:pb-48 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Instalação Elétrica" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-brand-dark opacity-80"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left mt-16">
+            <div class="max-w-3xl">
+                <span class="text-brand-yellow font-bold tracking-wider uppercase text-sm mb-4 block">Segurança e Eficiência</span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+                    Soluções Elétricas <span class="text-brand-light">Profissionais</span> para você.
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-300 mb-10 leading-relaxed">
+                    Instalação e manutenção elétrica residencial e comercial com total segurança, respeito às normas técnicas e garantia de qualidade.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-start">
+                    <a href="https://api.whatsapp.com/send?phone=5511940711990&text=Ol%C3%A1!%20Preciso%20de%20um%20eletricista." target="_blank" class="bg-brand-yellow hover:bg-yellow-400 text-brand-dark font-bold text-lg px-8 py-4 rounded-lg text-center flex items-center justify-center gap-2 btn-hover">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                        Solicite um Orçamento
+                    </a>
+                    <a href="#servicos" class="bg-transparent border-2 border-white hover:bg-white hover:text-brand-dark text-white font-bold text-lg px-8 py-4 rounded-lg text-center transition-colors">
+                        Nossos Serviços
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section id="servicos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-brand-blue sm:text-4xl">Nossos Serviços</h2>
+                <div class="w-24 h-1 bg-brand-yellow mx-auto mt-4 mb-6"></div>
+                <p class="text-lg text-gray-600">Oferecemos uma gama completa de serviços elétricos para atender às suas necessidades com agilidade e competência técnica.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Serviço 1 -->
+                <div class="bg-gray-50 rounded-xl p-8 border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-blue transition-colors">
+                        <i data-lucide="home" class="w-8 h-8 text-brand-blue group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Instalações Residenciais</h3>
+                    <p class="text-gray-600 leading-relaxed">Projetos elétricos completos para sua casa, instalação de tomadas, interruptores, iluminação e fiação em geral.</p>
+                </div>
+
+                <!-- Serviço 2 -->
+                <div class="bg-gray-50 rounded-xl p-8 border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-blue transition-colors">
+                        <i data-lucide="tool" class="w-8 h-8 text-brand-blue group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Manutenção Preventiva</h3>
+                    <p class="text-gray-600 leading-relaxed">Revisão de quadros de força, identificação de fugas de energia e prevenção de curtos-circuitos para sua segurança.</p>
+                </div>
+
+                <!-- Serviço 3 -->
+                <div class="bg-gray-50 rounded-xl p-8 border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-blue transition-colors">
+                        <i data-lucide="power" class="w-8 h-8 text-brand-blue group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Padrão de Entrada</h3>
+                    <p class="text-gray-600 leading-relaxed">Instalação, montagem e adequação do padrão de energia junto à concessionária local com total conformidade.</p>
+                </div>
+
+                <!-- Serviço 4 -->
+                <div class="bg-gray-50 rounded-xl p-8 border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-blue transition-colors">
+                        <i data-lucide="building-2" class="w-8 h-8 text-brand-blue group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Comercial e Predial</h3>
+                    <p class="text-gray-600 leading-relaxed">Soluções elétricas robustas para lojas, escritórios e condomínios, garantindo o funcionamento contínuo do seu negócio.</p>
+                </div>
+
+                <!-- Serviço 5 -->
+                <div class="bg-gray-50 rounded-xl p-8 border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-blue transition-colors">
+                        <i data-lucide="thermometer" class="w-8 h-8 text-brand-blue group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Chuveiros e Aquecedores</h3>
+                    <p class="text-gray-600 leading-relaxed">Instalação segura e conserto de chuveiros elétricos, torneiras elétricas e sistemas de aquecimento.</p>
+                </div>
+
+                <!-- Serviço 6 -->
+                <div class="bg-gray-50 rounded-xl p-8 border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-blue transition-colors">
+                        <i data-lucide="lightbulb" class="w-8 h-8 text-brand-blue group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Projetos de Iluminação</h3>
+                    <p class="text-gray-600 leading-relaxed">Instalação de lustres, fitas LED, spots e planejamento luminotécnico para valorizar os ambientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nós Section -->
+    <section id="sobre" class="py-20 bg-gray-50 border-t border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Profissional Eletricista" class="rounded-2xl shadow-xl w-full">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-brand-blue sm:text-4xl mb-4">Eletricista de Confiança</h2>
+                    <div class="w-20 h-1 bg-brand-yellow mb-6"></div>
+                    <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                        Meu nome é <strong>João Gabriel</strong> e sou especializado em oferecer as melhores soluções em instalação e manutenção elétrica. Com um forte compromisso com a segurança e o respeito às normas (NBR 5410), trabalho para garantir que sua rede elétrica seja eficiente e segura.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                        Atendo clientes residenciais e comerciais, sempre entregando serviços com transparência, pontualidade e o mais alto padrão de qualidade. Trabalhamos legalizados para oferecer maior garantia aos nossos clientes.
+                    </p>
+                    
+                    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+                        <h4 class="font-bold text-gray-900 mb-4 text-lg">Por que nos escolher?</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i data-lucide="shield-check" class="text-green-500 w-5 h-5 flex-shrink-0"></i>
+                                Profissional Qualificado e Atualizado
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i data-lucide="clock" class="text-brand-blue w-5 h-5 flex-shrink-0"></i>
+                                Atendimento Rápido e Pontual
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i data-lucide="file-check-2" class="text-brand-yellow w-5 h-5 flex-shrink-0"></i>
+                                Empresa Registrada: <strong>CNPJ 65.888.732/0001-05</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-brand-blue sm:text-4xl">Fale Conosco</h2>
+                <div class="w-24 h-1 bg-brand-yellow mx-auto mt-4 mb-6"></div>
+                <p class="text-lg text-gray-600">Estamos prontos para atender você. Entre em contato para tirar dúvidas, agendar uma visita ou solicitar um orçamento sem compromisso.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+                
+                <!-- Informações de Contato -->
+                <div class="bg-brand-blue p-10 text-white flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Informações de Contato</h3>
+                        <p class="text-blue-100 mb-10 leading-relaxed">
+                            Sua energia não pode esperar! Utilize os canais abaixo para um atendimento ágil. O WhatsApp é a forma mais rápida de falar conosco.
+                        </p>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-blue-800 p-3 rounded-full">
+                                    <i data-lucide="phone" class="w-6 h-6 text-brand-yellow"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-blue-200 font-medium">WhatsApp / Telefone</p>
+                                    <a href="https://api.whatsapp.com/send?phone=5511940711990" target="_blank" class="text-lg font-bold hover:text-brand-yellow transition-colors">(11) 94071-1990</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="bg-blue-800 p-3 rounded-full">
+                                    <i data-lucide="mail" class="w-6 h-6 text-brand-yellow"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-blue-200 font-medium">E-mail</p>
+                                    <a href="mailto:Joaogabriel.anhanguera@gmail.com" class="text-lg font-bold hover:text-brand-yellow transition-colors break-all">Joaogabriel.anhanguera@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="bg-blue-800 p-3 rounded-full">
+                                    <i data-lucide="building" class="w-6 h-6 text-brand-yellow"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-blue-200 font-medium">Dados da Empresa</p>
+                                    <p class="text-lg font-bold">CNPJ: 65.888.732/0001-05</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <a href="https://api.whatsapp.com/send?phone=5511940711990&text=Ol%C3%A1!%20Estou%20no%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es." target="_blank" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-lg flex items-center justify-center gap-3 btn-hover">
+                            <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            Chamar no WhatsApp Agora
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formulário de Contato -->
+                <div class="p-10">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Envie uma Mensagem</h3>
+                    <form action="#" method="POST" class="space-y-6" onsubmit="event.preventDefault(); alert('Mensagem simulada! Em um site real, isso enviaria um e-mail. Por favor, use o WhatsApp ao lado.');">
+                        <div>
+                            <label for="nome" class="block text-sm font-medium text-gray-700 mb-1">Seu Nome</label>
+                            <input type="text" id="nome" name="nome" placeholder="Ex: Maria Silva" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-light focus:border-brand-light outline-none transition-all">
+                        </div>
+                        
+                        <div>
+                            <label for="telefone" class="block text-sm font-medium text-gray-700 mb-1">Telefone / WhatsApp</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-light focus:border-brand-light outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label for="servico" class="block text-sm font-medium text-gray-700 mb-1">Serviço Desejado</label>
+                            <select id="servico" name="servico" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-light focus:border-brand-light outline-none transition-all bg-white">
+                                <option value="">Selecione uma opção...</option>
+                                <option value="residencial">Instalação Residencial</option>
+                                <option value="manutencao">Manutenção Preventiva/Corretiva</option>
+                                <option value="padrao">Padrão de Entrada</option>
+                                <option value="outros">Outros Serviços</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="mensagem" class="block text-sm font-medium text-gray-700 mb-1">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" rows="4" placeholder="Descreva brevemente o que você precisa..." required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-light focus:border-brand-light outline-none transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-blue hover:bg-blue-800 text-white font-bold py-4 rounded-lg transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="zap" class="text-brand-yellow w-6 h-6"></i>
+                        <span class="font-bold text-xl text-white tracking-tight">João Gabriel</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">
+                        Soluções elétricas com segurança, eficiência e garantia. Seu patrimônio em boas mãos.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Links Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="hover:text-brand-yellow transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-brand-yellow transition-colors">Nossos Serviços</a></li>
+                        <li><a href="#sobre" class="hover:text-brand-yellow transition-colors">Sobre a Empresa</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Contato Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong>CNPJ:</strong> 65.888.732/0001-05</li>
+                        <li><strong>WhatsApp:</strong> (11) 94071-1990</li>
+                        <li><strong>E-mail:</strong> Joaogabriel.anhanguera@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2023 João Gabriel Serviços Elétricos. Todos os direitos reservados.</p>
+                <p class="mt-2 md:mt-0">Desenvolvido com dedicação para você.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+
+        // Script para o Menu Mobile
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        }
+
+        btn.addEventListener('click', toggleMenu);
+
+        // Fecha o menu ao clicar em um link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // Script para mudar o fundo da navbar ao rolar a página
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-xl');
+            } else {
+                navbar.classList.remove('shadow-xl');
+            }
+        });
+    </script>
+</body>
+</html>
+
+```
